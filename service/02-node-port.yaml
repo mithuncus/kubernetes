@@ -3,12 +3,12 @@ kind: pod
 metadata: 
   name: niginx-nodePort
   labels:
-    app: nginx
+    app: nginx-nodePort
     demo: service
 spec:
   #list of containers
   containers: 
-  - name: nginx-pod
+  - name: nginx-nodeport
     image: nginx
     #here with this line ports will not be open its just for informational purpose 
     ports:
@@ -22,7 +22,7 @@ metadata:
 spec:
   type: NodePort  #### this is the main diff for clustur IP vs NodePort , here we need to specify for type: Nodeport
   selector:
-    app: nginx
+    app: nginx-nodeport
     demo: service 
   ports:
   - protocol: TCP

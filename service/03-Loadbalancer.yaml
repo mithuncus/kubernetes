@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: pod
+metadata: 
+  name: niginx-lb
+  labels:
+    app: nginx-lb
+    demo: service
+spec:
+  #list of containers
+  containers: 
+  - name: nginx-lb
+    image: nginx
+    #here with this line ports will not be open its just for informational purpose 
+    ports:
+    - containerPort: 80
+---
+apiVersion: v1
+kind: service
+metadata: 
+  name: nginx-lb
+  
+spec:
+  type: LoadBalancer  #### this is the main diff for NodePort vs Loadbalancer  , here we need to specify for type: Nodeport
+  selector:
+    app: nginx-lb
+    demo: service 
+  ports:
+  - protocol: TCP
+    port: 80 # service port 
+    targetPort: 80 #container port
