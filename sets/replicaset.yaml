@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: nginx-rs # rs means replicaset
+    labels:
+     app: nginx
+     tier: frontend
+spec:
+  # modify replicas according to your case
+  replicas: 3
+  selector:   ### replicaset labels 
+    matchLabels:
+      app: nginx
+      tier: frontend
+  template:   ##### Pod definition starts from here it starts
+    metadata:
+      labels:
+      app: nginx
+      tier: frontend
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
