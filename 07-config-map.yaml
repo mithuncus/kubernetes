@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap  #C -captial c
+metadata: 
+  name: devops-config
+data:
+  course: DevOps
+  trainer: "MadhanSekhar"

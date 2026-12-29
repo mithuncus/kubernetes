@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: secrect
+metadata: 
+  name: devops-secrect
+type: opaque #we can not see that username and pswd
+data:
+  username: YWRtaW4=    ## still secerect is not secure, b'cose anyone can decode base 64.
+  password: YWRtaW4xMjM=  
+  # since EKS/k8 is part of aws , we can use ssm parameters intigration for secrets
+
+  ##base 64 encode we use command 
+  ## -->echo -n "admin" | base64
+  ## -->echo -n "admin123" | base64
+  ## for decode
+  ## --> echo -n "YWRtaw4xMjM" | base64 --decode
+
+
+  ## since EKS is a aws service, there will be an intigration between ssm perameters and secrets.
+  
